@@ -17,6 +17,12 @@ export class Player {
 
             console.log(`spawn: ffplay ${self.ffplay.spawnargs.join(' ')}`);
 
+            self.ffplay.stderr.on('data', data => {
+                if (process.env.FFPLAY_LOG === 'true') console.log('[ffplay] ' + data);
+            });
+
+            self.ffplay.stdout.on('data', data => {});
+
             self.ffplay.on('close', () => {
                 if (!self._stop) {
                     // restart
