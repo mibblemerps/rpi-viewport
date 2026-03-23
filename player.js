@@ -9,6 +9,10 @@ export class Player {
         function start() {
             self.ffplay = spawn('ffplay', [
                 '-rtsp_transport', 'tcp',
+                '-fflags', 'nobuffer',
+                '-flags', 'low_delay',
+                '-probesize', '32',
+                '-analyzeduration', '0',
                 '-top', top, '-left', left,
                 '-x', width, '-y', height,
                 '-noborder',
